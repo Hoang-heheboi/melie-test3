@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Melie - Nagelstudio</title>
+    <link href="https://fonts.googleapis.com/css2?family=Brush+Script+MT:wght@400;700&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --pink: rgba(220, 20, 20, 0.95);
+            --pink-light: rgba(235, 40, 40, 0.95);
+            --white: rgb(248, 249, 245);
+            --cream: #faf8f5;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            min-height: 100vh;
+            background: var(--cream);
+        }
+
+        /* Background with Pink Fades */
+        .background {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background: var(--white);
+        }
+
+        .pink-bottom {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 35%;
+            background: linear-gradient(to top, var(--pink), var(--white));
+            transform: translateY(100%);
+            opacity: 0;
+            animation: slideUp 3s ease-out forwards;
+        }
+
+        .pink-top {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 35%;
+            background: linear-gradient(to bottom, var(--pink), var(--white));
+            transform: translateY(-100%);
+            opacity: 0;
+            animation: slideDown 3s ease-out forwards;
+        }
+
+        @keyframes slideUp {
+            0% { transform: translateY(100%); opacity: 0; }
+            100% { transform: translateY(0); opacity: 1; }
+        }
+
+        @keyframes slideDown {
+            0% { transform: translateY(-100%); opacity: 0; }
+            100% { transform: translateY(0); opacity: 1; }
+        }
+
+        /* Main Content Area */
+        .main-content {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 100px 20px;
+        }
+
+        /* MELIE */
+            .melie {
+                font-family: 'Brush Script MT', cursive;
+                font-size: 8rem;
+                color: var(--pink);
+                z-index: 100;
+                opacity: 0;
+                animation: fadeInMelie 2s ease-out forwards;
+                animation-delay: 1s;
+            }
+
+        @keyframes fadeInMelie {
+            0% { opacity: 0; transform: scale(0.9); }
+            100% { opacity: 1; transform: scale(1); }
+        }
+
+        /* Juicy Dock Menu - on top */
+        .juicy-dock {
+            position: fixed;
+            top: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 15px;
+            padding: 15px 30px;
+            background: rgba(255, 255, 255, 0.25);
+            backdrop-filter: blur(25px);
+            -webkit-backdrop-filter: blur(25px);
+            border-radius: 45px;
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            box-shadow: none;
+            z-index: 1000;
+            opacity: 0;
+            animation: dropBounce 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+            animation-delay: 2.2s;
+        }
+
+        @keyframes dropBounce {
+            0% {
+                opacity: 0;
+                transform: translateX(-50%) translateY(-100px) scale(0.9);
+            }
+            60% {
+                opacity: 1;
+                transform: translateX(-50%) translateY(10px) scale(1.02);
+            }
+            80% {
+                transform: translateX(-50%) translateY(-5px) scale(0.99);
+            }
+            100% {
+                opacity: 1;
+                transform: translateX(-50%) translateY(0) scale(1);
+            }
+        }
+
+        .dock-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 18px 30px;
+            background: var(--pink);
+            border-radius: 40px;
+            cursor: pointer;
+            text-decoration: none;
+            opacity: 0;
+            transform: translateY(10px);
+            transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .dock-item::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(255,255,255,0.3), transparent);
+            transform: rotate(30deg);
+            animation: shine 3s infinite;
+        }
+
+        @keyframes shine {
+            0% { transform: translateX(-100%) rotate(30deg); }
+            100% { transform: translateX(100%) rotate(30deg); }
+        }
+
+        .dock-item.show {
+            animation: itemSpring 0.6s ease forwards;
+        }
+
+        .dock-item:nth-child(1).show { animation-delay: 0.1s; }
+        .dock-item:nth-child(2).show { animation-delay: 0.15s; }
+        .dock-item:nth-child(3).show { animation-delay: 0.2s; }
+        .dock-item:nth-child(4).show { animation-delay: 0.25s; }
+        .dock-item:nth-child(5).show { animation-delay: 0.3s; }
+        .dock-item:nth-child(6).show { animation-delay: 0.35s; }
+
+        @keyframes itemSpring {
+            0% {
+                opacity: 0;
+                transform: translateY(15px) scale(0.9);
+            }
+            60% {
+                opacity: 1;
+                transform: translateY(-3px) scale(1.05);
+            }
+            80% {
+                transform: translateY(2px) scale(0.98);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        .dock-item:hover {
+            transform: scale(1.15) translateY(-5px);
+            background: var(--pink-light);
+            filter: brightness(1.1);
+        }
+
+        .dock-item i {
+            font-size: 1.8rem;
+            color: black;
+            transition: all 0.3s ease;
+        }
+
+        .dock-item:hover i {
+            transform: rotate(10deg) scale(1.1);
+        }
+
+        .dock-item span {
+            font-size: 1.3rem;
+            color: black;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .dock-item:hover span {
+            letter-spacing: 1px;
+            color: #444444;
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .melie { font-size: 7rem; }
+            .juicy-dock {
+                padding: 13px 25px;
+                gap: 12px;
+                top: 30px;
+            }
+            .dock-item {
+                padding: 16px 24px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .melie { font-size: 5.5rem; }
+            .juicy-dock {
+                padding: 12px 28px;
+                gap: 10px;
+                top: 20px;
+                max-width: 90%;
+                justify-content: space-around;
+            }
+            .dock-item {
+                padding: 14px 18px;
+            }
+            .dock-item span { font-size: 0.95rem; }
+            .dock-item i { font-size: 1.5rem; }
+        }
+
+        @media (max-width: 480px) {
+            .melie { font-size: 4rem; }
+            .juicy-dock {
+                padding: 10px 14px;
+                gap: 8px;
+                top: 15px;
+                max-width: 95%;
+                flex-wrap: wrap;
+                justify-content: space-around;
+                border-radius: 30px;
+            }
+            .dock-item {
+                padding: 12px 14px;
+            }
+            .dock-item span { font-size: 0.8rem; }
+            .dock-item i { font-size: 1.2rem; }
+        }
+
+        @media (max-width: 480px) {
+        }
+    </style>
+</head>
+<body>
+    <!-- Background -->
+    <div class="background">
+        <div class="pink-top"></div>
+        <div class="pink-bottom"></div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <div class="melie">Melie Nails</div>
+    </div>
+
+    <!-- Juicy Dock Menu -->
+    <nav class="juicy-dock">
+        <a href="#" class="dock-item show">
+            <i class="fas fa-home"></i>
+            <span>Home</span>
+        </a>
+        <a href="#" class="dock-item show">
+            <i class="fas fa-images"></i>
+            <span>Gallerij</span>
+        </a>
+        <a href="#" class="dock-item show">
+            <i class="fas fa-map-marker-alt"></i>
+            <span>Locatie</span>
+        </a>
+        <a href="#" class="dock-item show">
+            <i class="fas fa-user"></i>
+            <span>Over Mij</span>
+        </a>
+        <a href="#" class="dock-item show">
+            <i class="fas fa-euro-sign"></i>
+            <span>Prijzen</span>
+        </a>
+        <a href="#" class="dock-item show">
+            <i class="fas fa-address-book"></i>
+            <span>Contact</span>
+        </a>
+    </nav>
+</body>
+</html>
